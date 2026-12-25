@@ -19,6 +19,9 @@ database/reference/target/88p_reflectivity/<距离mm>/
 database/reference/temperature/<设定温度>degree/
 database/scenarios/scenario_1_target/
 database/scenarios/scenario_2_corner/
+questions/q1_target_ranging.md
+questions/q2_temperature.md
+questions/q3_scene_reconstruction.md
 sample code/load_bin.py
 ```
 
@@ -124,11 +127,13 @@ temp = float(np.fromfile("frame_00_temp.bin", dtype="<f4")[0])
 
 `database/scenarios` 下有两组待分析场景：
 
-- `scenario_1_target`：未知反射率的目标，需要估计距离
-- `scenario_2_corner`：需要还原的场景
+- `scenario_1_target`
+- `scenario_2_corner`
 
 ## 题目
 
-1. 介绍三种反射率的靶面标定数据，作为参考，测量未知反射率的 `scenario_1_target` 的距离。
-2. 介绍激光雷达在各种温度下的数据，说明如何消除温度干扰。
-3. 尝试还原场景 `scenario_2_corner`。
+请先熟悉上文的数据格式，再阅读各题题面。面试时请讲解解题思路。
+
+1. [第 1 题：靶面标定与未知目标测距](questions/q1_target_ranging.md)
+2. [第 2 题：温度数据与温度干扰消除](questions/q2_temperature.md)
+3. [第 3 题：还原场景 `scenario_2_corner`](questions/q3_scene_reconstruction.md)
