@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load one calibration frame and one scenario frame from the interview dataset."""
+"""Load calibration, temperature, and scenario frames from the interview dataset."""
 
 from __future__ import annotations
 
@@ -83,22 +83,28 @@ def main() -> None:
     print()
 
     show_frame(
-        "reference 88% 1000mm frame_00",
+        "reference target 88% 1000mm frame_00",
         spots,
-        ROOT / "database" / "reference" / "88p_reflectivity" / "1000mm" / "frame_00.bin",
-        ROOT / "database" / "reference" / "88p_reflectivity" / "1000mm" / "frame_00_temp.bin",
+        ROOT / "database" / "reference" / "target" / "88p_reflectivity" / "1000mm" / "frame_00.bin",
+        ROOT / "database" / "reference" / "target" / "88p_reflectivity" / "1000mm" / "frame_00_temp.bin",
     )
     show_frame(
-        "scenario_1 frame_00",
+        "reference temperature 40degree frame_00",
         spots,
-        ROOT / "database" / "scenarios" / "scenario_1" / "frame_00.bin",
-        ROOT / "database" / "scenarios" / "scenario_1" / "frame_00_temp.bin",
+        ROOT / "database" / "reference" / "temperature" / "40degree" / "frame_00.bin",
+        ROOT / "database" / "reference" / "temperature" / "40degree" / "frame_00_temp.bin",
     )
     show_frame(
-        "scenario_2 frame_00",
+        "scenario_1_target frame_00",
         spots,
-        ROOT / "database" / "scenarios" / "scenario_2" / "frame_00.bin",
-        ROOT / "database" / "scenarios" / "scenario_2" / "frame_00_temp.bin",
+        ROOT / "database" / "scenarios" / "scenario_1_target" / "frame_00.bin",
+        ROOT / "database" / "scenarios" / "scenario_1_target" / "frame_00_temp.bin",
+    )
+    show_frame(
+        "scenario_2_corner frame_00",
+        spots,
+        ROOT / "database" / "scenarios" / "scenario_2_corner" / "frame_00.bin",
+        ROOT / "database" / "scenarios" / "scenario_2_corner" / "frame_00_temp.bin",
     )
 
 

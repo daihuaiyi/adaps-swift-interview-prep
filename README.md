@@ -1,6 +1,6 @@
 # ADAPS Swift Interview Prep
 
-面试前三天发放的数据与示例代码。请先熟悉数据格式，面试时讲解解题思路。题目正文稍后补充。
+面试前三天发放的数据与示例代码。请先熟悉数据格式，面试时讲解解题思路。
 
 ## 环境
 
@@ -13,11 +13,12 @@ python "sample code/load_bin.py"
 
 ```text
 setup/spots.bin
-database/reference/1p5_reflectivity/<距离mm>/
-database/reference/17p_reflectivity/<距离mm>/
-database/reference/88p_reflectivity/<距离mm>/
-database/scenarios/scenario_1/
-database/scenarios/scenario_2/
+database/reference/target/1p5_reflectivity/<距离mm>/
+database/reference/target/17p_reflectivity/<距离mm>/
+database/reference/target/88p_reflectivity/<距离mm>/
+database/reference/temperature/<设定温度>degree/
+database/scenarios/scenario_1_target/
+database/scenarios/scenario_2_corner/
 sample code/load_bin.py
 ```
 
@@ -25,10 +26,10 @@ sample code/load_bin.py
 - `frame_XX.bin`：一帧直方图
 - `frame_XX_temp.bin`：该帧温度
 
-标定数据每个距离保留前 10 帧：`frame_00` … `frame_09`。  
+靶面标定和温度参考每个距离/温度保留前 10 帧：`frame_00` … `frame_09`。  
 场景数据每个场景保留前 5 帧：`frame_00` … `frame_04`。
 
-距离文件夹名带 `mm`，例如 `1000mm`。
+距离文件夹名带 `mm`，例如 `1000mm`。温度文件夹名带 `degree`，例如 `40degree`。
 
 ## 数据格式
 
@@ -101,9 +102,11 @@ def init_hist(hist512):
 temp = float(np.fromfile("frame_00_temp.bin", dtype="<f4")[0])
 ```
 
-## 标定数据
+## 参考数据
 
-`database/reference` 下有三档反射率：
+### 靶面标定 `database/reference/target`
+
+三档反射率：
 
 | 文件夹 | 反射率 | 距离 |
 | --- | --- | --- |
@@ -113,15 +116,19 @@ temp = float(np.fromfile("frame_00_temp.bin", dtype="<f4")[0])
 
 **标定数据在导轨上采集。距离较远时，靶面无法覆盖全部光点。** 做标定或评估时，请只使用落在靶面上的点。
 
+### 温度 `database/reference/temperature`
+
+温箱设定温度从 `0degree` 到 `80degree`，步进 5°C。文件夹名是设定温度；真实传感器温度请读对应的 `frame_XX_temp.bin`。
+
 ## 场景数据
 
-`database/scenarios` 下有两组待分析场景。请根据直方图自行判断场景内容。
+`database/scenarios` 下有两组待分析场景：
 
-- `scenario_1`
-- `scenario_2`
+- `scenario_1_target`：未知反射率的目标，需要估计距离
+- `scenario_2_corner`：需要还原的场景
 
 ## 题目
 
-1. 待补充
-2. 待补充
-3. 待补充
+1. 介绍三种反射率的靶面标定数据，作为参考，测量未知反射率的 `scenario_1_target` 的距离。
+2. 介绍激光雷达在各种温度下的数据，说明如何消除温度干扰。
+3. 尝试还原场景 `scenario_2_corner`。
