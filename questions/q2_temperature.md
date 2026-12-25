@@ -16,6 +16,7 @@
 - 每个设定温度保留前 10 帧：`frame_00` … `frame_09`。
 - 每帧同时提供直方图 `frame_XX.bin` 和温度 `frame_XX_temp.bin`。
 - 坐标仍使用全库共用的 `setup/spots.bin`。
+- 镜头系数使用全库共用的 `setup/factor.bin`。
 - 读取示例见 `sample code/load_bin.py`。
 
 文件夹名是温箱设定温度。真实传感器温度请读对应的 `frame_XX_temp.bin`，不要把文件夹名直接当成传感器读数。

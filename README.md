@@ -13,6 +13,7 @@ python "sample code/load_bin.py"
 
 ```text
 setup/spots.bin
+setup/factor.bin
 database/reference/target/1p5_reflectivity/<距离mm>/
 database/reference/target/17p_reflectivity/<距离mm>/
 database/reference/target/88p_reflectivity/<距离mm>/
@@ -26,6 +27,7 @@ sample code/load_bin.py
 ```
 
 - `setup/spots.bin`：全库共用的点坐标，各帧直方图都按这份坐标对齐
+- `setup/factor.bin`：全库共用的镜头系数 `factor_x, factor_y, factor_z`
 - `frame_XX.bin`：一帧直方图
 - `frame_XX_temp.bin`：该帧温度
 
@@ -36,7 +38,7 @@ sample code/load_bin.py
 
 ## 数据格式
 
-全部为小端二进制。直方图第 `i` 行对应 `spots.bin` 里 `ID == i` 的点。
+全部为小端二进制。直方图第 `i` 行对应 `spots.bin` 里 `ID == i` 的点，也对应 `factor.bin` 的第 `i` 行。
 
 ### 坐标 `setup/spots.bin`
 
@@ -52,6 +54,23 @@ sample code/load_bin.py
 import numpy as np
 spots = np.fromfile("setup/spots.bin", dtype="<i4").reshape(3840, 3)
 spot_id, x, y = spots[:, 0], spots[:, 1], spots[:, 2]
+```
+
+### 镜头系数 `setup/factor.bin`
+
+`float32`，按行存放 `factor_x, factor_y, factor_z`，共 3840 行。这三个系数都相对径向距离 `r`：
+
+```text
+x = r * factor_x
+y = r * factor_y
+z = r * factor_z
+```
+
+空槽对应的三个系数是 `0`。
+
+```python
+factor = np.fromfile("setup/factor.bin", dtype="<f4").reshape(3840, 3)
+factor_x, factor_y, factor_z = factor[:, 0], factor[:, 1], factor[:, 2]
 ```
 
 ### 直方图 `frame_XX.bin`

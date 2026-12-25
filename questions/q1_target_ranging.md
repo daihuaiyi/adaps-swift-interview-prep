@@ -36,6 +36,7 @@
 ### 共用文件
 
 - 坐标：`setup/spots.bin`
+- 镜头系数：`setup/factor.bin`。`factor_x`、`factor_y`、`factor_z` 相对径向距离 `r`，换算见 README
 - 读取示例：`sample code/load_bin.py`
 
 ## 约束
